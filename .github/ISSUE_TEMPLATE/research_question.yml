@@ -1,0 +1,23 @@
+name: Research question
+description: A question about the method, the agent design, the planner or reproducing a result.
+labels: [research]
+body:
+  - type: textarea
+    id: question
+    attributes: { label: Research question }
+    validations: { required: true }
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Browser agent networks (sites/*.hocon), Neuro SAN staff network, Agent kit (kit.js / kit.py), Rules engine and JS/Python parity, Quantum-inspired route planner, Picture check, Key encryption, Cross-site agent calls, Other]
+    validations: { required: true }
+  - type: textarea
+    id: hypothesis
+    attributes: { label: Hypothesis }
+  - type: textarea
+    id: repro
+    attributes: { label: Experiment or reproduction details, description: "Commands, seeds, versions and what you observed." }
+  - type: textarea
+    id: refs
+    attributes: { label: References }

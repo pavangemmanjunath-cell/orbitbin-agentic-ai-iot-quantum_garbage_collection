@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you refer to OrbitBin, please cite it as below. No DOI has been minted."
+type: software
+title: "OrbitBin: cooperating agent websites for household garbage collection"
+version: 1.1.0
+date-released: 2027-01-01
+authors:
+  - family-names: Manjunath
+    given-names: Pavan
+    orcid: "https://orcid.org/0000-0002-2694-8807"
+repository-code: "https://github.com/pavangemmanjunath-cell/orbitbin-agentic-ai-iot-quantum_garbage_collection"
+url: "https://orbitbin-alpha.vercel.app"
+abstract: >-
+  A demonstration for the Open Agentic Web Challenge: three agent websites (a city, a
+  yards-and-energy site and a private hauler) that run Neuro SAN agent networks in the
+  visitor's browser with the visitor's own, encrypted AI key, and call each other by URL with
+  the visitor's consent. Machine agents run the service without a language model, a person
+  decides when a machine is unsure, and messages fall back from the mobile network to
+  simulated satellite links. Much of the code was generated with AI tools under the author's
+  direction.
+keywords:
+  - agentic web
+  - multi-agent systems
+  - Neuro SAN
+  - waste collection
+  - human in the loop
+  - quantum-inspired optimisation
+  - bring your own key

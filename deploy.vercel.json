@@ -1,0 +1,6 @@
+{
+  "scope": "plan-view",
+  "city": { "project": "orbitbin", "url": "https://orbitbin-alpha.vercel.app" },
+  "energy": { "project": "orbitbin-energy", "url": "https://orbitbin-energy.vercel.app" },
+  "hauler": { "project": "orbitbin-greenlane", "url": "https://orbitbin-greenlane.vercel.app" }
+}

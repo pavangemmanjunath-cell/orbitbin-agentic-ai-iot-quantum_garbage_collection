@@ -1,0 +1,41 @@
+node_modules/
+dist/
+dist-extension/
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+.pytest_cache/
+*.blend1
+film/out/
+film/model/
+film/v2/out/
+film/v3/out/
+
+# Secrets and local settings: never commit these.
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+API_Key/
+claude.env
+server.env
+KEY.txt
+# Deploy output and the Vercel CLI's link folders.
+.deploy/
+.vercel/
+# Editors and systems.
+.DS_Store
+Thumbs.db
+.venv/
+
+# Kept on this computer only, never pushed (owner decision, 1 January 2027)
+/blender/
+/docs/
+/extension/
+/film/
+/dist-extension/
+*.blend
+*.blend1

@@ -1,0 +1,1 @@
+{"name":"orbitbin-frontend","private":true,"type":"module","dependencies":{"@react-three/fiber":"^9.8.2","leaflet":"^1.9.4","react":"^19.3.1","react-dom":"^19.3.1","three":"^0.188.0"},"devDependencies":{"esbuild":"^0.28.2"}}

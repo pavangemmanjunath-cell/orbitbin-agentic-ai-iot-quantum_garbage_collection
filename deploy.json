@@ -1,0 +1,5 @@
+{
+  "city": "http://localhost:8080",
+  "energy": "http://localhost:8080/energy",
+  "hauler": "http://localhost:8080/hauler"
+}

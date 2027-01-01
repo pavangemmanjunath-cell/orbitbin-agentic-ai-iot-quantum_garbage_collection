@@ -1,0 +1,96 @@
+{
+  "brand": "OrbitBin Assistant",
+  "networks": [
+    {
+      "name": "orbitbin",
+      "front_man": "front_desk",
+      "hocon": "./orbitbin.network.json",
+      "description": "Book or cancel a household waste pickup, follow what the truck and robot did, and see where your region's waste goes.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Book the next free round for one green and two blue bags.",
+        "Collect one green bag today at 18:30. What would that cost?",
+        "Our wedding procession is tomorrow from 18:00 to 21:00 with 300 guests. What would the clean-up cost?",
+        "What did the robot do with my last pickup, and who decided?",
+        "How much waste does the east region make, and where does it go?",
+        "How much shorter are the routes with the quantum-inspired planner for 40 homes in the north?",
+        "How full is the North Yard, and is any yard at risk of fire?",
+        "Where are bags left on the street, and at what time?",
+        "Can you weigh my newspapers and pay me in cash?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "%ENERGY_ORIGIN%",
+    "%HAULER_ORIGIN%",
+    "https://bezen-reader.netlify.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "orbitbin",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c2046"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "orbitbin",
+        "front_man": "front_desk",
+        "aliases": [
+          "orbitbin",
+          "front_desk"
+        ],
+        "url": "orbitbin"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_service",
+      "get_account",
+      "check_pickup",
+      "book_pickup",
+      "cancel_pickup",
+      "trace_pickup",
+      "skip_ahead",
+      "get_region",
+      "get_street_spots",
+      "report_pile",
+      "check_event",
+      "book_event",
+      "compare_routes"
+    ]
+  }
+}

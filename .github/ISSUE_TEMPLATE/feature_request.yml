@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a new capability for OrbitBin.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem, description: What problem would this solve, and for whom? }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposed capability }
+    validations: { required: true }
+  - type: textarea
+    id: usecase
+    attributes: { label: Use case, description: "Who uses it, and how? (resident, crew, control room, partner site, another agent)" }
+    validations: { required: true }
+  - type: textarea
+    id: alternatives
+    attributes: { label: Alternatives considered }
+  - type: textarea
+    id: justification
+    attributes: { label: Technical or research justification, description: "References, data or reasoning. Mark anything not yet validated." }

@@ -1,0 +1,19 @@
+# OrbitBin. Copyright (c) 2027 Pavan Manjunath. All rights reserved.
+# Shared text: how agents ask each other before they act. In the style of neuro-san-studio's aaosa.hocon.
+{
+    "aaosa_call": {
+        "description": "Answers in plain language, depending on the mode.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "inquiry": { "type": "string", "description": "The question or task, with every detail that is known." },
+                "mode": { "type": "string", "enum": ["Determine", "Fulfill"], "description": "Determine: say whether this is your job and what you need. Fulfill: do it." }
+            },
+            "required": ["inquiry", "mode"]
+        }
+    },
+    "aaosa_instructions": """
+When you are asked with mode Determine, say in one sentence whether it is your job and what is missing. Change nothing.
+When you are asked with mode Fulfill, use your tools and answer with the facts they return.
+"""
+}

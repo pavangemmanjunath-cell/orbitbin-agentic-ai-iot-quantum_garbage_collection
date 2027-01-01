@@ -1,0 +1,32 @@
+# Tests, build and a secret scan on every push and pull request. Publishes nothing and needs no secrets.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Install
+        run: npm ci --prefix frontend && pip install -r backend/requirements-dev.txt
+      - name: Tests (JavaScript engine, kit, key encryption; Python engine, API, JS/Python parity)
+        run: node tools/export_config.mjs && npm test
+      - name: Integration tests (three sites on three addresses; the server with the sites; Chrome with a stand-in AI provider)
+        run: npm run test:integration
+      - name: Build the three sites and check the agent networks
+        run: node tools/build.mjs --city https://orbitbin-alpha.vercel.app --energy https://orbitbin-energy.vercel.app --hauler https://orbitbin-greenlane.vercel.app --out .deploy/dist
+      - name: Secret scan of the sources and the built sites
+        run: |
+          set +e
+          hits=$(grep -rInE 'sk-ant-[A-Za-z0-9_-]{10,}|sk-or-v1-[A-Za-z0-9]{10,}|sk-proj-[A-Za-z0-9_-]{10,}|otk_v1_[A-Za-z0-9_]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}' \
+            --exclude-dir=node_modules --exclude-dir=.git --exclude=ci.yml --exclude=deploy_vercel.mjs --exclude=keycrypto.test.mjs . )
+          if [ -n "$hits" ]; then echo "Possible secrets found:"; echo "$hits" | cut -c1-160; exit 1; fi
+          if git ls-files | grep -E '(^|/)\.env($|\.)|\.pem$|\.key$'; then echo "An env or key file is tracked."; exit 1; fi
+          echo "Secret scan: clean"

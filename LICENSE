@@ -1,0 +1,21 @@
+OrbitBin. Copyright (c) 2027 Pavan Manjunath. All rights reserved.
+
+You may not copy, change or publish this work without written permission, except
+where the rules of the Open Agentic Web Challenge allow the sponsor, the administrator
+and the judges to run, test, view and evaluate it. Viewing the public websites and this
+repository, and running the project on your own computer to evaluate it, is allowed.
+
+Parts by others keep their own licences:
+- vendor/agentify: Cognizant AI Lab, Apache License 2.0 (vendor/agentify/LICENSE). Copied unchanged.
+- shared/site.js: based on a template from the same project, Apache License 2.0.
+- frontend/node_modules (installed): React, three.js and react-three-fiber, MIT; Leaflet, BSD 2-Clause.
+- The story film voices (not in the public repository): made with the Kokoro model, Apache License 2.0.
+- shared/fonts: Hind and Baloo 2, SIL Open Font License (OFL.txt).
+- shared/core/wards.js: ward borders by KGIS through DataMeet, CC BY-SA 2.5 India.
+- Map pictures at run time: OpenStreetMap contributors, ODbL.
+
+Much of this work was generated with AI tools under the author's direction. See DISCLAIMER.md.
+
+NO WARRANTY. THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+TO THE FULLEST EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGE OR
+OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE WORK OR ITS USE. See DISCLAIMER.md.

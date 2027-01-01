@@ -1,0 +1,7 @@
+# OrbitBin. Copyright (c) 2027 Pavan Manjunath. All rights reserved.
+# One place to change the model for every agent. Keys come from the environment, never from this file.
+{
+    "llm_config": {
+        "model_name": "gpt-5-mini"
+    }
+}

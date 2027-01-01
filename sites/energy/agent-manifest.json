@@ -1,0 +1,76 @@
+{
+  "brand": "Yards and energy Assistant",
+  "networks": [
+    {
+      "name": "yards_and_energy",
+      "front_man": "energy_desk",
+      "hocon": "./yards_and_energy.network.json",
+      "description": "See how full the waste yards are, what an alert means, and what better sorting does to CO2 and power.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which yard is the fullest, and is there a fire risk?",
+        "What changes if 95% of food waste is composted?",
+        "Does burning more waste for power save CO2?",
+        "Can you shut down a real landfill?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "yards_and_energy",
+    "front_man": "energy_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c2046"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "yards_and_energy",
+        "front_man": "energy_desk",
+        "aliases": [
+          "yards_and_energy",
+          "energy_desk"
+        ],
+        "url": "yards_and_energy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_yards",
+      "what_if"
+    ]
+  }
+}

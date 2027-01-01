@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitBin: household waste pickup when nobody is home</title><meta name="description" content="Book a sorted household waste pickup. Robots check it by picture and a person decides when they are unsure."><meta name="theme-color" content="#1c2046">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest"><link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+<link rel="stylesheet" href="js/ui/leaflet.css"><link rel="stylesheet" href="js/ui/style.css"><link rel="stylesheet" href="app.css">
+<script type="module" src="js/home.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div id="hero" class="wrap"></div>
+<main>
+<section id="ask" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask OrbitBin</h2>
+  <p>Book or cancel a pickup, ask what the truck and the robot did, or ask where your region’s waste goes. It can also ask the yards, the energy plant and a private provider.</p>
+  <div id="liveline"></div>
+  <p class="assistant-note fine">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<div id="rest"></div>
+</main>
+<footer><p>OrbitBin is a demo. No real truck comes and no real money moves. Made by Pavan Manjunath.</p><p>Ward borders: KGIS and DataMeet, CC BY-SA 2.5 India. Assistant runtime: Cognizant AI Lab, Apache 2.0. 3D: three.js and react-three-fiber, MIT. Maps: Leaflet and OpenStreetMap. <a href='agent-manifest.json'>Agent manifest</a></p></footer>
+</body>
+</html>

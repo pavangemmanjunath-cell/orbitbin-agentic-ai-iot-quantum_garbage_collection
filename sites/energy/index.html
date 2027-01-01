@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yards and energy, OrbitBin</title><meta name="description" content="See how full the waste yards are and what sorting does to CO2 and power."><meta name="theme-color" content="#1c2046">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest"><link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+<link rel="stylesheet" href="js/ui/leaflet.css"><link rel="stylesheet" href="js/ui/style.css"><link rel="stylesheet" href="app.css">
+<script type="module" src="js/energy.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div id="hero" class="wrap"></div>
+<main>
+<section id="ask" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the energy desk</h2>
+  <p>Ask how full a yard is, what an alert means, or what better sorting would change.</p>
+  <p class="assistant-note fine">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<div id="rest"></div>
+</main>
+<footer><p>A demo. The yards and plants are made up. The city waste figures are published ones.</p></footer>
+</body>
+</html>

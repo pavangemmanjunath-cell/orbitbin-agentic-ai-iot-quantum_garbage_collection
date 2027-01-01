@@ -1,0 +1,140 @@
+/* OrbitBin. Copyright (c) 2027 Pavan Manjunath. All rights reserved. */
+@font-face { font-family: Hind; font-weight: 400; src: url(../../fonts/hind-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Hind; font-weight: 500; src: url(../../fonts/hind-latin-500-normal.woff2); font-display: swap; }
+@font-face { font-family: Hind; font-weight: 600; src: url(../../fonts/hind-latin-600-normal.woff2); font-display: swap; }
+@font-face { font-family: "Baloo 2"; font-weight: 600; src: url(../../fonts/baloo-2-latin-600-normal.woff2); font-display: swap; }
+@font-face { font-family: "Baloo 2"; font-weight: 700; src: url(../../fonts/baloo-2-latin-700-normal.woff2); font-display: swap; }
+:root { --bg: #eceef8; --card: #fff; --ink: #1c2046; --soft: #565c80; --line: #cfd4e8; --tint: #dfe3f4; --good: #157a41; --warn: #8a5a00; --bad: #b91c1c; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 Hind, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3, .brand { font-family: "Baloo 2", Hind, sans-serif; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.3rem); margin: 0 0 .4em; } h2 { font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.3rem); margin: 0 0 .5em; } h3 { font-size: 1.22rem; margin: 0 0 .3em; }
+p { margin: 0 0 .8em; max-width: 65ch; text-wrap: pretty; } a { color: inherit; } img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #5b6ee8; outline-offset: 2px; }
+#top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px 22px; padding: 10px max(16px, calc(50vw - 620px)); background: var(--bg); border-bottom: 1px solid var(--line); min-height: 60px; }
+.brand { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 1.4rem; text-decoration: none; } .brand svg { width: 30px; }
+#top nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; } #top nav a { padding: 8px 9px; font-size: .97rem; border-radius: 9px; text-decoration: none; white-space: nowrap; font-weight: 500; } #top nav a:hover { background: var(--tint); } #top nav [aria-current] { background: var(--ink); color: #fff; }
+#me { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+main { max-width: 1240px; margin: 0 auto; padding: 26px 16px 80px; } section { margin: 0 0 72px; }
+.card { background: var(--card); border-radius: 16px; padding: 20px; min-width: 0; } .stack > * + * { margin-top: 16px; } .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .between { justify-content: space-between; }
+.cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; } .wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.mute { color: var(--soft); } .fine { font-size: .9rem; color: var(--soft); } .error { color: var(--bad); min-height: 1.5em; margin: 8px 0 0; } .big { font: 700 2.2rem/1 "Baloo 2"; }
+button, .button { font: 600 1rem/1.2 Hind, sans-serif; color: var(--ink); background: var(--tint); border: 0; border-radius: 11px; padding: 12px 18px; min-height: 46px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; transition: background .15s, transform .1s; }
+button:hover, .button:hover { background: #cdd3ec; } button:active { transform: translateY(1px); } button:disabled { opacity: .45; cursor: default; }
+.main { background: var(--ink); color: #fff; } .main:hover { background: #343a75; } .small { min-height: 38px; padding: 7px 13px; font-size: .93rem; } .link { background: none; text-decoration: underline; padding: 8px; } .danger { background: #fbe2e2; color: var(--bad); } .danger:hover { background: #f6cccc; }
+label { display: block; font-weight: 500; } input, select, textarea { font: inherit; color: inherit; width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin-top: 5px; min-height: 46px; } input[type=checkbox], input[type=radio] { width: 20px; min-height: 0; height: 20px; margin: 0; accent-color: var(--ink); flex: none; } input[type=range] { padding: 0; border: 0; accent-color: var(--ink); min-height: 32px; }
+.login { max-width: 420px; margin: 5vh auto; display: grid; gap: 14px; } .login h1 { font-size: 1.9rem; margin: 0; } .login p { margin: 0; }
+.chip { display: inline-block; margin: 0 5px 3px 0; padding: 3px 10px; border-radius: 7px; background: var(--c, var(--tint)); color: #fff; font-weight: 600; font-size: .93rem; } .chip.sell { color: var(--ink); } .chip[style*="d99a00"] { color: #2b1d00; }
+.status { font-weight: 600; } .good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); } .off { color: var(--soft); }
+.count { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px 12px; align-items: center; padding: 9px 0; } .count + .count { border-top: 1px solid var(--line); } .count i { width: 14px; height: 34px; border-radius: 4px; background: var(--c); } .count b { display: block; line-height: 1.2; } .count small { color: var(--soft); font-size: .88rem; }
+.step { display: flex; align-items: center; } .step button { width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; } .step output { width: 38px; text-align: center; font-weight: 600; font-size: 1.1rem; }
+.pick { display: flex; gap: 11px; align-items: center; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 11px; cursor: pointer; font-weight: 400; } .pick + .pick { margin-top: 8px; } .pick:has(:checked) { border-color: var(--ink); background: #f3f4fb; } .pick span { flex: 1; } .pick b { font-weight: 600; }
+.photo { position: relative; border-radius: 11px; overflow: hidden; background: var(--tint); } .photo img { width: 100%; } .photo i { position: absolute; border: 3px solid var(--c); border-radius: 6px; box-shadow: 0 0 0 1.5px #fff; } .photo + p { margin-top: 12px; } .photo.none { display: grid; place-items: center; min-height: 130px; color: var(--soft); }
+.samples { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; } .samples button { padding: 0; min-height: 0; overflow: hidden; border-radius: 9px; } .samples img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.city { width: 100%; height: auto; display: block; touch-action: manipulation; } .wards path { fill: #dfe3f4; stroke: #fff; stroke-width: .8; } .wards [data-r=north] { fill: #d2d9f2; } .wards [data-r=east] { fill: #dcdff0; } .wards [data-r=south] { fill: #c9d2ec; } .wards [data-r=west] { fill: #e3e5f1; } .wards [data-r=central] { fill: #bcc6e6; }
+.mark circle { fill: var(--ink); stroke: #fff; stroke-width: 2; } .mark text { font: 600 15px Hind; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; } .mark.here circle { fill: #dc2626; } .mark.wait circle { fill: #e08a00; } .mark.done circle { fill: var(--good); } .mark.yard circle { fill: #7a6256; } .mark.energy circle { fill: #5b6ee8; } .mark.compost circle { fill: #1f9d55; }
+.street { border-radius: 11px; background: var(--tint); font-family: Hind, sans-serif; z-index: 0; } .street img { max-width: none; } .leaflet-bar a { color: var(--ink); } .gatemark::before { content: ""; position: absolute; inset: 0; background: #dc2626; border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px #0005; } .truckmark { width: 46px !important; height: 34px !important; margin: -26px 0 0 -23px !important; transition: transform .5s linear; } .truckmark svg { width: 100%; fill: #1c2046; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.find { display: flex; gap: 10px; align-items: end; } .find label { flex: 1; } .result { display: block; width: 100%; text-align: left; font-weight: 400; background: none; border-bottom: 1px solid var(--line); border-radius: 0; padding: 11px 4px; } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .track { background: var(--bg); border-radius: 12px; padding: 14px; margin: 12px 0; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 18px; padding: 3px; } .tabs button { flex: none; } .tabs [aria-selected=true] { background: var(--ink); color: #fff; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; font-size: .92rem; color: var(--soft); } .num { text-align: right; } .scroll { overflow-x: auto; }
+.log { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow: auto; } .log li { padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.35; } .log small { color: var(--soft); display: block; margin-top: 2px; }
+.toggle { display: flex; gap: 12px; align-items: center; padding: 8px 0; cursor: pointer; }
+.clock { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .clock b { min-width: 7.4em; }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 90px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; max-width: min(92vw, 520px); width: max-content; opacity: 0; transition: .25s; z-index: 50; pointer-events: none; } #toast.show { transform: translate(-50%, 0); opacity: 1; }
+footer { max-width: 1240px; margin: 0 auto; padding: 24px 16px 44px; border-top: 1px solid var(--line); color: var(--soft); font-size: .93rem; } footer p { max-width: 90ch; }
+.bar { height: 14px; border-radius: 4px; background: var(--tint); overflow: hidden; } .bar i { display: block; height: 100%; background: var(--c, var(--ink)); }
+@media (max-width: 860px) { .wide { grid-template-columns: minmax(0, 1fr); } #top { flex-wrap: wrap; padding-bottom: 6px; } #top nav { order: 3; flex: 1 0 100%; } #me { margin-left: auto; } html { scroll-padding-top: 116px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+/* Assistant: colours for the challenge runtime, plus its own layout fixes. */
+#agent-app { --ns-font: Hind, sans-serif; --ns-bg: #fff; --ns-fg: #1c2046; --ns-primary: #1c2046; --ns-accent: #3f51c7; --ns-border: #cfd4e8; --ns-panelbg: #fff; --ns-msgbg: #eceef8; --ns-muted: #565c80; }
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 620px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em "Baloo 2", sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px "Baloo 2", sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+@media (max-width: 860px) { .assistant-panels { grid-template-columns: minmax(0, 1fr); } }
+
+/* Your AI key: the encrypted key panel (shared/keyvault.js). */
+.keyvault { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 18px; margin: 0 0 14px; }
+.keyvault > summary { padding: 14px 0; cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.keyvault[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.kv-form { margin-bottom: 14px; } .kv-form .row { margin-top: 12px; }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 16px; }
+.kv-grid small { display: block; margin-top: 3px; }
+.kv-grid input[readonly] { background: var(--bg); color: var(--soft); }
+.kv-status { min-height: 1.5em; font-weight: 500; margin: 0 0 12px; }
+.kv-warn { background: #fdf0d5; border-radius: 10px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.kv-check { border-top: 1px solid var(--line); padding: 12px 0 16px; } .kv-check h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.kv-results { margin-top: 10px; font-size: .95rem; } .kv-results:empty { display: none; }

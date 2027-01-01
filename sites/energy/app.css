@@ -1,0 +1,3 @@
+.gap { margin-top: 14px; } .assistant { margin-top: 0; } #sliders output { float: right; font-weight: 700; } .card .big { margin: 0; } .card > .bad, .card > .good { margin: 12px 0 0; }
+.split { display: flex; gap: 2px; height: 30px; border-radius: 6px; overflow: hidden; margin-top: 6px; } .legend span { display: inline-flex; gap: 7px; align-items: center; } .legend i { width: 13px; height: 13px; border-radius: 3px; } .legend { gap: 6px 18px; } .src { padding-left: 20px; margin: 0; } .src li + li { margin-top: 8px; }
+.wrap { max-width: 1240px; margin: 0 auto; } .wrap main { padding-bottom: 0; } body > main { padding-top: 0; }

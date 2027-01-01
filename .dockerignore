@@ -1,0 +1,13 @@
+dist
+dist-extension
+**/node_modules
+*.db*
+.git
+blender
+film
+.deploy
+docs
+extension
+.env*
+*.pem
+*.key

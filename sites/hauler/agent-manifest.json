@@ -1,0 +1,76 @@
+{
+  "brand": "GreenLane Haul Assistant",
+  "networks": [
+    {
+      "name": "greenlane_haul",
+      "front_man": "greenlane_desk",
+      "hocon": "./greenlane_haul.network.json",
+      "description": "Ask where GreenLane collects, what a pickup costs and what it does not take.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Do you collect in the east region, and what do five bags cost?",
+        "Are you approved by the city?",
+        "What do you not take?",
+        "Can you book it for me right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "greenlane_haul",
+    "front_man": "greenlane_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1c2046"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "greenlane_haul",
+        "front_man": "greenlane_desk",
+        "aliases": [
+          "greenlane_haul",
+          "greenlane_desk"
+        ],
+        "url": "greenlane_haul"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_offer",
+      "get_quote"
+    ]
+  }
+}

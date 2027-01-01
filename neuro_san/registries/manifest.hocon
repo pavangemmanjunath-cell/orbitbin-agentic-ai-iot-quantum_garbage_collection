@@ -1,0 +1,5 @@
+# OrbitBin. Copyright (c) 2027 Pavan Manjunath. All rights reserved.
+# Networks that the neuro-san server offers.
+{
+    "orbitbin_city_ops.hocon": { "serve": true, "public": true, "mcp": true }
+}
